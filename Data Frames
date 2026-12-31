@@ -1,0 +1,32 @@
+import pandas as pd
+data = {
+    'Date': ['01-12-2026', '02-12-2026', '03-12-2026',
+             '04-12-2026', '05-12-2026'],
+    'Category': ['Food', 'Travel', 'Shopping',
+                 'Food', 'Education'],
+    'Amount': [150, 80, 500, 200, 1000]
+}
+df = pd.DataFrame(data)
+
+print("DAILY EXPENSE DETAILS")
+print(df)
+
+total = df['Amount'].sum()
+print("\nTotal Expense:", total)
+
+average = df['Amount'].mean()
+print("Average Expense:", average)
+
+print("\nHighest Expense:")
+print(df.loc[df['Amount'].idxmax()])
+
+print("\nCategory-wise Expense:")
+print(df.groupby('Category')['Amount'].sum())
+
+print("\nExpenses Above 200:")
+print(df[df['Amount'] > 200])
+
+df.to_csv("expenses.csv", index=False)
+
+print("\nExpense Report Saved Successfully!")
+
